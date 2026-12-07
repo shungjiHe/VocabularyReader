@@ -641,6 +641,10 @@
                     清除輸入
                 </button>
 
+				<button onclick="pasteClipboard()">
+    				貼上剪貼簿
+				</button>
+
                 <button
                     id="toggleHighlightBtn"
                     onclick="toggleHighlight()">
@@ -1576,6 +1580,31 @@
             alert(
                 "已清除句子"
             );
+		}
+
+		// =========================================================
+        // paste Clipboard
+		async function pasteClipboard() {
+
+    		try {
+
+        		const text = await navigator.clipboard.readText();
+
+        		if (!text.trim()) {
+            		alert("剪貼簿沒有文字。");
+            		return;
+        			}
+
+        		stopSpeaking();
+
+        		document.getElementById("textInput").value = text;
+
+    		}
+    		catch (error) {
+
+        		alert("無法讀取剪貼簿，請確認瀏覽器權限。");
+
+    		}
 		}
 
         // =========================================================
@@ -3393,6 +3422,7 @@ function clearWeakList() {
                 practiceCurrentChunk,
                 shuffleWords,
                 clearInput,
+				pasteClipboard,
                 toggleHighlight,
                 addCurrentToWeakList,
                 toggleWeakList,
