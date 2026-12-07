@@ -1602,8 +1602,11 @@
     		}
     		catch (error) {
 
-        		alert("無法讀取剪貼簿，請確認瀏覽器權限。");
+        		console.warn("Clipboard error:", error);
 
+    			const input = document.getElementById("textInput");
+				input.focus();
+    			input.select();
     		}
 		}
 
